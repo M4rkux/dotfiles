@@ -1,0 +1,185 @@
+# Noctalia v5 config, converted from the v4 settings.json (settingsVersion 59).
+# Reference: /etc/xdg/quickshell/noctalia-shell/example.toml
+
+# ── Shell ─────────────────────────────────────────────────────────────────────
+
+[shell]
+font_family        = "Adwaita Sans"
+time_format        = "{:%H:%M}"
+telemetry_enabled  = false
+polkit_agent       = true             # replaces the v4 polkit-agent plugin
+lang               = "en"
+# avatar_path      = "~/Pictures/avatar.jpg"
+
+[shell.animation]
+enabled = true
+speed   = 2.0
+
+[shell.shadow]
+direction = "down_right"
+
+[shell.panel]
+transparency_mode        = "soft"     # v4 panelBackgroundOpacity = 0.93
+launcher_placement       = "floating"
+launcher_position        = "center"
+control_center_placement = "attached"
+open_near_click_control_center = true # v4 position = close_to_bar_button
+
+[shell.launcher]
+sort_by_usage = true
+
+# ── Wallpaper ─────────────────────────────────────────────────────────────────
+
+[wallpaper]
+enabled             = true
+fill_mode           = "crop"
+transition          = ["fade", "disc", "stripes", "wipe", "honeycomb"]
+transition_duration = 1500
+edge_smoothness     = 0.05
+transition_on_startup = true          # v4 skipStartupTransition = false
+directory           = "~/Pictures/Wallpapers"
+
+# [wallpaper.default]
+# path = "~/Pictures/Wallpapers/your-wallpaper.jpg"
+
+[wallpaper.automation]
+enabled          = false
+interval_seconds = 300
+order            = "random"
+recursive        = true
+
+# ── Theme ─────────────────────────────────────────────────────────────────────
+
+[theme]
+mode             = "dark"
+source           = "wallpaper"        # v4 useWallpaperColors = true
+wallpaper_scheme = "soft"
+builtin          = "Kanagawa"         # used if you switch source back to builtin
+community_palette = "Occult Umbral"
+
+[backdrop]
+enabled = false
+
+# ── Notifications / OSD ───────────────────────────────────────────────────────
+
+[notification]
+enable_daemon      = true
+layer              = "overlay"
+background_opacity = 1.0
+# monitors         = ["DP-1"]   # limit to some outputs (names from `umbriel outputs`)
+
+[osd]
+position           = "top_right"
+hide_delay_ms      = 2000
+background_opacity = 1.0
+
+# ── Lock screen / idle ────────────────────────────────────────────────────────
+
+[lockscreen]
+enabled = true
+
+[idle.behavior.lock]
+timeout = 660
+action  = "lock"
+enabled = false
+
+[idle.behavior.screen-off]
+timeout = 600
+action  = "screen_off"
+enabled = false
+
+# ── Services ──────────────────────────────────────────────────────────────────
+
+[weather]
+enabled = true
+unit    = "celsius"
+effects = true
+
+[location]
+auto_locate = true
+# address   = "City, State"
+
+[nightlight]
+enabled           = false
+temperature_day   = 6500
+temperature_night = 4000
+
+[audio]
+enable_overdrive = false
+enable_sounds    = false
+
+[brightness]
+enable_ddcutil = false
+
+[dock]
+enabled = false
+
+[desktop_widgets]
+enabled = false
+
+[plugins]
+enabled = ["noctalia/screen_recorder"]
+
+# ── Bar ───────────────────────────────────────────────────────────────────────
+
+[bar.main]
+position           = "top"
+background_opacity = 0.66
+radius             = 0                # v4 "simple" bar spans the full edge
+margin_ends        = 0
+margin_edge        = 0
+widget_spacing     = 13
+font_scale         = 1.2
+capsule            = false
+auto_hide          = false
+reserve_space      = true
+
+start  = ["launcher", "workspaces", "active_window"]
+center = ["media", "clock", "weather"]
+end    = ["cpu", "cpu-temp", "ram", "screen-recorder", "tray", "notifications", "volume", "control-center"]
+
+[widget.launcher]
+glyph = "pumpkin-scary"
+
+[widget.workspaces]
+label_source              = "id"
+labels_only_when_occupied = true
+pill_scale                = 0.7
+show_labels               = false
+
+[widget.active_window]
+max_length   = 400
+title_scroll = "on_hover"
+
+[widget.media]
+max_length         = 280
+artist_first       = true
+title_scroll       = "on_hover"
+hide_when_no_media = true
+hide_album_art     = true
+
+[widget.clock]
+anchor         = true                 # keep clock at exact bar center (replaces update-noctalia-bar.sh)
+format         = "{:%H:%M %a, %b %d}"
+tooltip_format = "{:%H:%M %a, %b %d}"
+
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+
+[widget.cpu-temp]
+type = "sysmon"
+stat = "cpu_temp"
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_used"
+
+[widget.screen-recorder]
+type = "noctalia/screen_recorder:recorder"
+
+[widget.tray]
+hide_passive = false
+
+[widget.volume]
+show_label = false                    # v4 displayMode = onhover

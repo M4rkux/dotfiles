@@ -1,6 +1,6 @@
 # dotfiles
 
-My terminal setup: **zsh** + oh-my-zsh + powerlevel10k, **kitty** (Catppuccin Mocha), **alacritty** (Nord), **helix** ([helix-config](https://github.com/M4rkux/helix-config)).
+My setup: **zsh** + oh-my-zsh + powerlevel10k and **helix** ([helix-config](https://github.com/M4rkux/helix-config)), plus optional desktop configs for the **Umbriel** compositor and the **Noctalia** shell.
 
 Tested on Arch/CachyOS; the installer also supports Debian/Ubuntu-based distros (PikaOS, Pop!_OS, ...) and Fedora.
 
@@ -16,13 +16,14 @@ Options:
 
 - `--skip-packages`: don't install system packages, only set up zsh, fonts and configs
 - `--no-chsh`: don't change the default shell
+- `--desktop`: also copy the Umbriel and Noctalia configs (the packages themselves are not installed)
 
 ## What it does
 
-1. Installs packages: `zsh git curl fzf bat eza zoxide kitty alacritty helix yazi` (missing ones are skipped; Helix falls back to the upstream release).
+1. Installs packages: `zsh git curl fzf bat eza zoxide helix yazi` (missing ones are skipped; Helix falls back to the upstream release).
 2. Installs oh-my-zsh, powerlevel10k, zsh-autosuggestions, zsh-syntax-highlighting and zsh-history-substring-search into `~/.oh-my-zsh`.
 3. Installs the MesloLGS Nerd Font.
-4. Symlinks the configs from this repo. Existing files are moved to `~/.dotfiles-backup/<timestamp>/`.
+4. Symlinks the zsh configs from this repo (with `--desktop`, also copies the Umbriel and Noctalia configs). Existing files are moved to `~/.dotfiles-backup/<timestamp>/`.
 5. Clones the helix config into `~/.config/helix`.
 6. Sets zsh as the default shell.
 
@@ -35,9 +36,17 @@ Put them in `~/.zshrc.local`. It is sourced by `.zshrc` and never committed.
 ```
 zsh/.zshrc                 -> ~/.zshrc
 zsh/.p10k.zsh              -> ~/.p10k.zsh
-kitty/kitty.conf           -> ~/.config/kitty/kitty.conf
-kitty/current-theme.conf   -> ~/.config/kitty/current-theme.conf
-alacritty/alacritty.toml   -> ~/.config/alacritty/alacritty.toml
+umbriel/config.toml        -> ~/.config/umbriel/config.toml   (copied, --desktop)
+noctalia/config.toml       -> ~/.config/noctalia/config.toml  (copied, --desktop)
 ```
 
-Since the files are symlinks, edit them anywhere and commit from `~/dotfiles`.
+The zsh files are symlinks: edit them anywhere and commit from `~/dotfiles`.
+
+The desktop configs are copies, because each machine adds its own settings to them. Copy changes back by hand and leave out machine-specific parts.
+
+## Desktop: per-machine settings
+
+The repo copies leave these out. Add them on each machine:
+
+- **Umbriel**: `[output.<name>]` modes, scale and position (names from `umbriel outputs`), and any `default_output` window rules.
+- **Noctalia**: `shell.avatar_path`, `[wallpaper.default] path`, `notification.monitors` and `location.address`. Location auto-detect is on by default. Changes you make in the settings UI are saved to `~/.local/state/noctalia/settings.toml`, not to this file.

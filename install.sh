@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Terminal setup: zsh + oh-my-zsh + powerlevel10k, kitty, alacritty, helix.
+# Terminal setup: zsh + oh-my-zsh + powerlevel10k, helix.
+# Optional desktop setup: Umbriel compositor + Noctalia shell configs (--desktop).
 # Works on Debian/Ubuntu-based (PikaOS, Pop!_OS...), Arch-based and Fedora.
 #
-# Usage: ./install.sh [--skip-packages] [--no-chsh]
+# Usage: ./install.sh [--skip-packages] [--no-chsh] [--desktop]
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -13,11 +14,13 @@ HELIX_CONFIG_REPO="https://github.com/M4rkux/helix-config.git"
 
 SKIP_PACKAGES=0
 DO_CHSH=1
+DO_DESKTOP=0
 for arg in "$@"; do
   case "$arg" in
     --skip-packages) SKIP_PACKAGES=1 ;;
     --no-chsh) DO_CHSH=0 ;;
-    -h|--help) sed -n '2,6p' "$0"; exit 0 ;;
+    --desktop) DO_DESKTOP=1 ;;
+    -h|--help) sed -n '2,7p' "$0"; exit 0 ;;
     *) echo "Unknown option: $arg" >&2; exit 1 ;;
   esac
 done
@@ -27,7 +30,7 @@ warn() { printf '\033[1;33m[!]\033[0m %s\n' "$*"; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
 # ------------------------------------------------------------------ packages
-PKGS_COMMON=(zsh git curl unzip fontconfig fzf bat zoxide kitty alacritty)
+PKGS_COMMON=(zsh git curl unzip fontconfig fzf bat zoxide)
 
 install_pkgs() {
   if have apt-get; then
@@ -114,14 +117,34 @@ link() { # link <repo-file> <target>
 link_configs() {
   link zsh/.zshrc                  "$HOME/.zshrc"
   link zsh/.p10k.zsh               "$HOME/.p10k.zsh"
-  link kitty/kitty.conf            "$HOME/.config/kitty/kitty.conf"
-  link kitty/current-theme.conf    "$HOME/.config/kitty/current-theme.conf"
-  link alacritty/alacritty.toml    "$HOME/.config/alacritty/alacritty.toml"
 
   if [[ ! -f "$HOME/.zshrc.local" ]]; then
     cp "$DOTFILES/zsh/zshrc.local.example" "$HOME/.zshrc.local"
     info "Created ~/.zshrc.local (put secrets and machine-specific stuff there)"
   fi
+}
+
+# Desktop configs are copied, not linked: each machine adds its own outputs,
+# wallpapers and avatar, and those must not end up in this repo.
+copy_config() { # copy_config <repo-file> <target>
+  local src="$DOTFILES/$1" dst="$2"
+  if [[ -e "$dst" ]] && cmp -s "$src" "$dst"; then return 0; fi
+  if [[ -e "$dst" || -L "$dst" ]]; then
+    mkdir -p "$BACKUP"
+    mv "$dst" "$BACKUP/"
+    warn "Backed up $dst -> $BACKUP/"
+  fi
+  mkdir -p "$(dirname "$dst")"
+  cp "$src" "$dst"
+  info "Copied $dst"
+}
+
+copy_desktop_configs() {
+  [[ "$DO_DESKTOP" == 1 ]] || return 0
+  copy_config umbriel/config.toml  "$HOME/.config/umbriel/config.toml"
+  copy_config noctalia/config.toml "$HOME/.config/noctalia/config.toml"
+  have umbriel || warn "umbriel not installed; config copied anyway"
+  have noctalia || warn "noctalia not installed; config copied anyway"
 }
 
 install_helix_config() {
@@ -154,6 +177,7 @@ set_shell() {
 install_ohmyzsh
 install_fonts
 link_configs
+copy_desktop_configs
 install_helix_config
 set_shell
 
