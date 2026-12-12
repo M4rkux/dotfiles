@@ -122,7 +122,12 @@ enabled = ["noctalia/screen_recorder", "noctalia/wallpaper_depth"]
 
 # ── Bar ───────────────────────────────────────────────────────────────────────
 
-[bar.main]
+# Named "default" to match Noctalia's built-in bar, so this updates the
+# existing bar instead of adding a second one.
+[bar]
+order = ["default"]
+
+[bar.default]
 position           = "top"
 background_opacity = 0.66
 radius             = 0                # v4 "simple" bar spans the full edge
