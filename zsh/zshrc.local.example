@@ -1,0 +1,4 @@
+# ~/.zshrc.local — machine-specific config and secrets. NOT tracked by git.
+
+# export GITHUB_PACKAGES_TOKEN=...
+# alias mlogs="$HOME/Projects/codecon/matrix-logs/dist/matrix-logs"
