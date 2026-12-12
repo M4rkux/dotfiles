@@ -115,7 +115,7 @@ enable_ddcutil = false
 enabled = false
 
 [desktop_widgets]
-enabled = false
+enabled = true
 
 [plugins]
 enabled = ["noctalia/screen_recorder"]
