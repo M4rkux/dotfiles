@@ -118,7 +118,7 @@ enabled = false
 enabled = true
 
 [plugins]
-enabled = ["noctalia/screen_recorder"]
+enabled = ["noctalia/screen_recorder", "noctalia/wallpaper_depth"]
 
 # ── Bar ───────────────────────────────────────────────────────────────────────
 
