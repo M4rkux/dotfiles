@@ -1,25 +1,24 @@
 #!/usr/bin/env bash
 # Terminal setup: zsh + oh-my-zsh + powerlevel10k, helix.
-# Optional desktop setup: Umbriel compositor + Noctalia shell configs (--desktop).
+# Desktop setup: Umbriel compositor + Noctalia shell configs (skip with --no-desktop).
 # Works on Debian/Ubuntu-based (PikaOS, Pop!_OS...), Arch-based and Fedora.
 #
-# Usage: ./install.sh [--skip-packages] [--no-chsh] [--desktop]
+# Usage: ./install.sh [--skip-packages] [--no-chsh] [--no-desktop]
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 ZSH_DIR="$HOME/.oh-my-zsh"
 ZSH_CUSTOM="$ZSH_DIR/custom"
-HELIX_CONFIG_REPO="https://github.com/M4rkux/helix-config.git"
 
 SKIP_PACKAGES=0
 DO_CHSH=1
-DO_DESKTOP=0
+DO_DESKTOP=1
 for arg in "$@"; do
   case "$arg" in
     --skip-packages) SKIP_PACKAGES=1 ;;
     --no-chsh) DO_CHSH=0 ;;
-    --desktop) DO_DESKTOP=1 ;;
+    --no-desktop) DO_DESKTOP=0 ;;
     -h|--help) sed -n '2,7p' "$0"; exit 0 ;;
     *) echo "Unknown option: $arg" >&2; exit 1 ;;
   esac
@@ -117,6 +116,8 @@ link() { # link <repo-file> <target>
 link_configs() {
   link zsh/.zshrc                  "$HOME/.zshrc"
   link zsh/.p10k.zsh               "$HOME/.p10k.zsh"
+  link helix/config.toml           "$HOME/.config/helix/config.toml"
+  link helix/languages.toml        "$HOME/.config/helix/languages.toml"
 
   if [[ ! -f "$HOME/.zshrc.local" ]]; then
     cp "$DOTFILES/zsh/zshrc.local.example" "$HOME/.zshrc.local"
@@ -147,20 +148,6 @@ copy_desktop_configs() {
   have noctalia || warn "noctalia not installed; config copied anyway"
 }
 
-install_helix_config() {
-  local dir="$HOME/.config/helix"
-  if [[ -d "$dir/.git" ]]; then
-    info "Updating helix config"
-    git -C "$dir" pull --ff-only || warn "Could not update $dir"
-    return 0
-  fi
-  if [[ -e "$dir" ]]; then
-    mkdir -p "$BACKUP"; mv "$dir" "$BACKUP/"; warn "Backed up $dir -> $BACKUP/"
-  fi
-  info "Cloning helix config"
-  git clone "$HELIX_CONFIG_REPO" "$dir"
-}
-
 set_shell() {
   [[ "$DO_CHSH" == 1 ]] || return 0
   local zsh_path; zsh_path="$(command -v zsh || true)"
@@ -178,7 +165,6 @@ install_ohmyzsh
 install_fonts
 link_configs
 copy_desktop_configs
-install_helix_config
 set_shell
 
 info "Done. Open a new terminal (or run: exec zsh)."

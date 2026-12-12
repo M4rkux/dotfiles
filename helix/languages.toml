@@ -1,0 +1,253 @@
+# ─── Language Servers ────────────────────────────────────────────────────────
+
+[language-server.gopls]
+command = "gopls"
+
+[language-server.typescript-language-server]
+command = "typescript-language-server"
+args = ["--stdio"]
+config.preferences.importModuleSpecifier = "relative"
+config.preferences.quotePreference = "auto"
+
+[language-server.eslint]
+command = "vscode-eslint-language-server"
+args = ["--stdio"]
+config.validate = "on"
+config.run = "onType"
+config.experimental.useFlatConfig = false
+config.rulesCustomizations = []
+config.problems.shortenToSingleLine = false
+config.nodePath = ""
+
+[language-server.bash-language-server]
+command = "bash-language-server"
+args = ["start"]
+
+[language-server.taplo]
+command = "taplo"
+args = ["lsp", "stdio"]
+
+[language-server.vscode-json-languageserver]
+command = "vscode-json-languageserver"
+args = ["--stdio"]
+config.json.validate.enable = true
+config.json.format.enable = true
+config.provideFormatter = true
+
+[language-server.marksman]
+command = "marksman"
+args = ["server"]
+
+[language-server.vue-language-server]
+command = "vue-language-server"
+args = ["--stdio"]
+config.typescript.tsdk = ""
+
+[language-server.svelte-language-server]
+command = "svelte-language-server"
+args = ["--stdio"]
+
+[language-server.angular-language-server]
+command = "ngserver"
+args = ["--stdio", "--tsProbeLocations", "", "--ngProbeLocations", ""]
+
+[language-server.yaml-language-server]
+command = "yaml-language-server"
+args = ["--stdio"]
+config.yaml.validate = true
+config.yaml.hover = true
+config.yaml.completion = true
+
+[language-server.vscode-html-languageserver]
+command = "vscode-html-languageserver"
+args = ["--stdio"]
+config.provideFormatter = true
+
+[language-server.vscode-css-languageserver]
+command = "vscode-css-languageserver"
+args = ["--stdio"]
+config.css.validate.enable = true
+config.scss.validate.enable = true
+config.provideFormatter = true
+
+[language-server.dockerfile-language-server]
+command = "docker-langserver"
+args = ["--stdio"]
+
+[language-server.docker-compose-language-service]
+command = "docker-compose-langserver"
+args = ["--stdio"]
+
+[language-server.sqls]
+command = "sqls"
+
+[language-server.graphql-language-service]
+command = "graphql-lsp"
+args = ["server", "-m", "stream"]
+
+[language-server.prisma-language-server]
+command = "prisma-language-server"
+args = ["--stdio"]
+
+[language-server.astro-language-server]
+command = "astro-ls"
+args = ["--stdio"]
+config.typescript.tsdk = ""
+
+
+# ─── Languages ────────────────────────────────────────────────────────────────
+
+# Go
+[[language]]
+name = "go"
+# auto-format = true
+language-servers = ["gopls"]
+formatter = { command = "goimports" }
+
+# TypeScript
+[[language]]
+name = "typescript"
+# auto-format = true
+language-servers = ["typescript-language-server", "eslint"]
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+
+# TSX (React with TypeScript)
+[[language]]
+name = "tsx"
+# auto-format = true
+language-servers = ["typescript-language-server", "eslint"]
+formatter = { command = "prettier", args = ["--parser", "babel-ts"] }
+
+# JavaScript
+[[language]]
+name = "javascript"
+# auto-format = true
+language-servers = ["typescript-language-server", "eslint"]
+formatter = { command = "prettier", args = ["--parser", "babel"] }
+
+# JSX (React)
+[[language]]
+name = "jsx"
+# auto-format = true
+language-servers = ["typescript-language-server", "eslint"]
+formatter = { command = "prettier", args = ["--parser", "babel"] }
+
+# Shell / Bash
+[[language]]
+name = "bash"
+# auto-format = true
+language-servers = ["bash-language-server"]
+formatter = { command = "shfmt", args = ["-i", "2"] }
+
+# TOML
+[[language]]
+name = "toml"
+# auto-format = true
+language-servers = ["taplo"]
+
+# KDL (no LSP available — tree-sitter only)
+[[language]]
+name = "kdl"
+
+# Env files (no LSP — tree-sitter only)
+[[language]]
+name = "env"
+
+# Dockerfile
+[[language]]
+name = "dockerfile"
+language-servers = ["dockerfile-language-server"]
+
+# Docker Compose
+[[language]]
+name = "docker-compose"
+language-servers = ["docker-compose-language-service"]
+
+# JSON
+[[language]]
+name = "json"
+# auto-format = true
+language-servers = ["vscode-json-languageserver"]
+formatter = { command = "prettier", args = ["--parser", "json"] }
+
+# JSON with Comments (tsconfig, .vscode settings, etc.)
+[[language]]
+name = "jsonc"
+# auto-format = true
+language-servers = ["vscode-json-languageserver"]
+formatter = { command = "prettier", args = ["--parser", "json"] }
+
+# Markdown
+[[language]]
+name = "markdown"
+# auto-format = false
+language-servers = ["marksman"]
+formatter = { command = "prettier", args = ["--parser", "markdown"] }
+
+# Vue
+[[language]]
+name = "vue"
+# auto-format = true
+language-servers = ["vue-language-server", "eslint"]
+formatter = { command = "prettier", args = ["--parser", "vue"] }
+
+# Svelte
+[[language]]
+name = "svelte"
+# auto-format = true
+language-servers = ["svelte-language-server", "eslint"]
+formatter = { command = "prettier", args = ["--parser", "html"] }
+
+# Angular (HTML templates — TS files use typescript LSP)
+[[language]]
+name = "html"
+# auto-format = true
+language-servers = ["vscode-html-languageserver", "angular-language-server"]
+formatter = { command = "prettier", args = ["--parser", "html"] }
+
+# YAML
+[[language]]
+name = "yaml"
+# auto-format = true
+language-servers = ["yaml-language-server"]
+formatter = { command = "prettier", args = ["--parser", "yaml"] }
+
+# CSS
+[[language]]
+name = "css"
+# auto-format = true
+language-servers = ["vscode-css-languageserver"]
+formatter = { command = "prettier", args = ["--parser", "css"] }
+
+# SCSS
+[[language]]
+name = "scss"
+# auto-format = true
+language-servers = ["vscode-css-languageserver"]
+formatter = { command = "prettier", args = ["--parser", "scss"] }
+
+# SQL
+[[language]]
+name = "sql"
+language-servers = ["sqls"]
+formatter = { command = "sql-formatter", args = ["--language", "postgresql"] }
+
+# GraphQL
+[[language]]
+name = "graphql"
+# auto-format = true
+language-servers = ["graphql-language-service"]
+formatter = { command = "prettier", args = ["--parser", "graphql"] }
+
+# Prisma
+[[language]]
+name = "prisma"
+# auto-format = true
+language-servers = ["prisma-language-server"]
+
+# Astro
+[[language]]
+name = "astro"
+# auto-format = true
+language-servers = ["astro-language-server"]
+formatter = { command = "prettier", args = ["--parser", "astro"] }
